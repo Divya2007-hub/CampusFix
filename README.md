@@ -140,7 +140,7 @@ isolated temporary databases.
 ## Links
 
 - Demo video: https://youtu.be/REPLACE_WITH_DEMO_ID
-- Live project: https://campusfix.onrender.com
+- Live project: https://campusfix-chzs.onrender.com
 - LinkedIn post: https://www.linkedin.com/posts/REPLACE_WITH_POST_ID
 
 Built for the hackathon by Team CampusFix. Thanks to @COPG Global and @Zero Day Arena.
