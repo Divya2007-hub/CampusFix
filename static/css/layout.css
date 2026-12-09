@@ -1,0 +1,72 @@
+/* Leave a continuous workspace beside the desktop navigation rail. */
+.wrap { width: min(72rem, 100% - 2rem); margin-inline: auto; }
+main { min-height: 65vh; padding-top: 1.3rem; }
+/* Make the introduction the main pastel card while preserving its campus artwork. */
+.campus-hero {
+  display: grid;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1rem, 4vw, 2.35rem);
+  border: var(--border);
+  border-radius: 32px;
+  box-shadow: var(--shadow);
+  background: radial-gradient(ellipse at 86% 10%, var(--spot), var(--surface) 70%);
+}
+.hero-copy { isolation: isolate; position: relative; padding-block: .55rem; }
+.hero-copy::before {
+  /* A soft burst adds texture without competing with the report controls. */
+  content: "";
+  position: absolute;
+  inset: -1rem 15% 25% -1rem;
+  z-index: -1;
+  opacity: .25;
+  background: repeating-conic-gradient(from 22deg, var(--spot) 0deg 8deg, transparent 9deg 25deg);
+  mask-image: radial-gradient(ellipse, #FFF 15%, transparent 75%);
+}
+.hero-copy h1 {
+  max-width: 12ch;
+  font-size: clamp(2.15rem, 4.2vw, 4.6rem);
+  line-height: .98;
+  letter-spacing: -.055em;
+}
+.hero-copy strong { display: block; color: var(--focus); }
+.hero-copy > p { margin: .7rem 0 1.1rem; max-width: 39ch; }
+.hero-link { display: inline-block; margin: .6rem .65rem; font-size: .9rem; }
+.hero-art { justify-self: center; width: min(100%, 36rem); }
+.hero-art img { width: 100%; height: auto; border-radius: var(--radius); }
+
+/* Stack progress and activity on mobile without compressing the form. */
+.home-grid { display: grid; gap: 1rem; margin-top: 1rem; }
+.panel { padding: clamp(.9rem, 3vw, 1.85rem); }
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .8rem;
+}
+.section-heading img { width: 54px; height: auto; }
+.section-heading p { margin-top: .42rem; }
+#report-form, .track-form, .filters { margin-top: 1rem; }
+.track-form, .filters, .cards, .chart-grid, .kpis { display: grid; gap: var(--gap); }
+.track-form, .filters { align-items: end; }
+.cards { align-items: start; }
+#board-status { margin-block: .65rem; }
+/* Clear the fixed navigation and reserve the device safe area. */
+footer { padding: 1.4rem 0 calc(5.9rem + env(safe-area-inset-bottom)); }
+section { scroll-margin-top: 8rem; }
+
+@media (min-width: 46rem) {
+  /* The fixed rail leaves consistent breathing room around the workspace. */
+  .wrap { width: min(72rem, 100% - 14rem); margin-left: max(12rem, (100% - 78rem) / 2); }
+  .home-grid, .filters, .cards, .chart-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .track-form { grid-template-columns: minmax(0, 20rem) max-content; }
+  footer { padding-bottom: 2rem; }
+}
+/* Give the illustration its own column once the headline has room to breathe. */
+@media (min-width: 61rem) {
+  .campus-hero { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 74rem) {
+  .filters { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; }
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

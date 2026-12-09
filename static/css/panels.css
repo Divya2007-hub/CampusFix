@@ -1,0 +1,160 @@
+/* Preserve the homepage palette while giving long queues and forms more room. */
+.portal-header {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+  padding: .7rem max(1rem, env(safe-area-inset-left));
+  background: var(--surface);
+  border-bottom: var(--border);
+}
+.portal-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: 1.25rem;
+  font-weight: 850;
+  text-decoration: none;
+}
+.portal-header .theme { margin-left: auto; }
+.portal-role { color: var(--muted); }
+.portal-layout { width: min(100% - 2rem, 81rem); margin: 1.25rem auto; }
+.portal-workspace { min-width: 0; min-height: 62vh; }
+.portal-head { display: grid; gap: .5rem; margin: 0 0 1.1rem; }
+.portal-head h1 { font-size: clamp(1.9rem, 5vw, 3.2rem); }
+.portal-footer { padding: .75rem 1rem 1.5rem; text-align: center; color: var(--muted); }
+
+/* Small-screen navigation scrolls independently so every destination is reachable. */
+.portal-nav {
+  display: flex;
+  overflow-x: auto;
+  gap: .35rem;
+  padding: .35rem .15rem .65rem;
+  margin-bottom: .65rem;
+}
+.portal-nav a, .portal-nav button {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  white-space: nowrap;
+  min-height: 44px;
+  padding: .4rem .62rem;
+  border: 2px solid transparent;
+  border-radius: 13px;
+  text-decoration: none;
+  color: var(--text);
+  background: transparent;
+  font-weight: 750;
+}
+.portal-nav svg { width: 18px; height: 18px; flex: none; }
+.portal-nav a[aria-current] {
+  background: var(--aqua);
+  color: var(--ink);
+  border-color: #267E89;
+  box-shadow: 0 3px 0 #267E89;
+}
+.portal-nav a:hover, .portal-nav button:hover { border-color: var(--focus); }
+.portal-nav button { width: 100%; cursor: pointer; }
+@media (min-width: 58rem) {
+  .portal-layout:has(.portal-nav:not([hidden])) {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+  .portal-nav { display: grid; align-content: start; position: sticky; top: 5.2rem; height: fit-content; }
+  .portal-nav a, .portal-nav button { white-space: normal; }
+}
+
+/* Give form controls a consistent target size and keep their native behavior. */
+.portal-layout .panel { padding: clamp(.8rem, 3vw, 1.5rem); }
+.portal-layout .panel + .panel { margin-top: 1rem; }
+.portal-layout textarea { min-height: 7rem; }
+.portal-layout label { display: grid; gap: .28rem; color: var(--text); font-weight: 750; }
+.portal-layout input:not([type="checkbox"]), .portal-layout select, .portal-layout textarea {
+  min-width: 0;
+  width: 100%;
+}
+.portal-form { display: grid; gap: .85rem; align-items: start; }
+.portal-fields { display: grid; gap: .85rem; }
+.portal-form label small { color: var(--muted); font-weight: 500; }
+.portal-form label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.portal-form :is(.pill, .form-status) { justify-self: start; }
+.portal-form .portal-tools { justify-self: stretch; }
+.portal-form .error { margin-top: 0; }
+.portal-auth { max-width: 32rem; margin: 1rem auto; }
+.portal-auth .portal-head { margin-bottom: .85rem; }
+.portal-auth .panel + .panel { margin-top: 1rem; }
+.portal-tools { display: flex; flex-wrap: wrap; align-items: end; gap: .62rem; margin: .6rem 0; }
+.portal-tools > label { flex: 1 1 9rem; }
+.portal-tools a { text-decoration: none; }
+@media (min-width: 46rem) {
+  .portal-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Attachments retain their proportions and remain in their private detail view. */
+.portal-attachments { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+.portal-attachments figure { margin: 0; }
+.portal-attachments img { width: 100%; height: auto; max-height: 22rem; object-fit: contain; }
+.portal-kpis, .portal-cards, .portal-chart-grid {
+  display: grid;
+  gap: .85rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+.portal-chart-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.portal-kpi strong { display: block; color: var(--focus); font-size: 1.75rem; }
+.portal-cards > .card { min-width: 0; overflow-wrap: anywhere; }
+.portal-card .labels { margin: 0 0 .45rem; }
+.portal-card h3 { margin: 0 0 .45rem; }
+.portal-table-wrap { overflow-x: auto; border: var(--border); border-radius: var(--radius); }
+.portal-table { width: 100%; border-collapse: collapse; background: var(--surface); }
+.portal-table :is(th, td) {
+  padding: .55rem .7rem;
+  border-bottom: 1px solid var(--stroke);
+  text-align: left;
+  vertical-align: top;
+}
+.portal-table th { background: var(--spot); }
+.portal-table td { min-width: 6rem; }
+.portal-table tbody tr:last-child td { border: 0; }
+.portal-table a { white-space: nowrap; }
+.portal-meta { display: grid; grid-template-columns: auto 1fr; gap: .45rem .85rem; }
+.portal-meta dt { color: var(--muted); }
+.portal-meta dd { margin: 0; overflow-wrap: anywhere; }
+.portal-state { padding: .3rem .55rem; border-radius: 999px; background: var(--spot); }
+.portal-warning { padding: .75rem; border-radius: .8rem; background: var(--butter); color: var(--ink); }
+
+/* Dates and notes are part of the timeline's visible reading order. */
+.portal-timeline { list-style: none; padding: 0; margin: .7rem 0; }
+.portal-timeline li {
+  position: relative;
+  border-left: 3px solid var(--depth);
+  margin-left: .36rem;
+  padding: .15rem 0 .85rem 1rem;
+  overflow-wrap: anywhere;
+}
+.portal-timeline li::before {
+  position: absolute;
+  content: "";
+  top: .35rem;
+  left: -.46rem;
+  width: .7rem;
+  height: .7rem;
+  border-radius: 100%;
+  background: var(--aqua);
+  border: 1px solid #267E89;
+}
+.portal-timeline small { display: block; color: var(--muted); }
+.portal-bar { display: grid; gap: .18rem; margin-top: .65rem; }
+.portal-bar svg { width: 100%; height: .62rem; border-radius: 1rem; }
+.portal-bar p { display: flex; justify-content: space-between; gap: .4rem; }
+.notice-new { border-left-color: var(--grape); }
+.portal-view details { margin: .75rem 0; }
+.portal-view details summary { cursor: pointer; font-weight: 800; }
+.portal-view .portal-section-title { margin: 1rem 0 .65rem; }

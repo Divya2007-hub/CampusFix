@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 92">
+  <title>Bolt looking for a missing report</title>
+  <!-- Place the magnifier off-center so its silhouette reads at small sizes. -->
+  <path d="M78 15q-9 1-6 10 8 6 9-2 0-5-4-5m0 13v2" stroke="#FF7EB6" stroke-width="3" fill="none"/>
+  <path d="M18 37V15l17 13h9l19-13v22" fill="#FF7EB6" stroke="#3B2F5B" stroke-width="3"/>
+  <rect x="12" y="27" width="56" height="44" rx="19" fill="#CAB7FF"
+    stroke="#3B2F5B" stroke-width="3"/>
+  <rect x="21" y="37" width="40" height="22" rx="10" fill="#3B2F5B"/>
+  <!-- A lower lens and question mark distinguish the missing report state. -->
+  <path d="M40 55q-13-8-6-13 5-4 6 2 6-8 10-1 1 5-10 12z" fill="#FF7EB6"/>
+  <circle cx="77" cy="59" r="14" fill="#D5FAFF" stroke="#3B2F5B" stroke-width="3"/>
+  <path d="m86 70 13 13M69 59q0-5 5-6" stroke="#3B2F5B" stroke-width="4"
+    fill="none" stroke-linecap="round"/>
+  <path d="M27 74v5m24-5v5" stroke="#3B2F5B" stroke-width="4" stroke-linecap="round"/>
+</svg>

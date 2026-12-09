@@ -1,0 +1,209 @@
+/* Every raised surface shares the same sticker outline and double shadow. */
+.panel, .card, .ticket, .toast, .empty {
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+/* Colorful native radio labels act as the building picker. */
+.buildings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  border: 0;
+  margin: .85rem 0;
+  padding: 0;
+}
+.buildings legend { margin-bottom: .35rem; padding: 0; }
+/* Position the invisible native input over its visible radio label. */
+.buildings label { position: relative; }
+.buildings input, .switch input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+/* Keep building names legible on all three rotating chip colors. */
+.buildings span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: .35rem .75rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--pill);
+  background: var(--building-color, var(--lavender));
+  color: #332544;
+  font-size: .87rem;
+}
+.buildings label:nth-of-type(3n+2) { --building-color: var(--mint); }
+.buildings label:nth-of-type(3n+3) { --building-color: var(--peach); }
+/* A double border marks selection without changing the radio's accessible name. */
+.buildings input:checked + span { box-shadow: inset 0 0 0 2px #332544; }
+.buildings input:focus-visible + span, .switch input:focus-visible + span {
+  outline: 3px dashed var(--focus);
+  outline-offset: 3px;
+}
+
+/* Color reinforces the exact character count without becoming the only cue. */
+.field-meta, .actions, .labels, .pagination { display: flex; flex-wrap: wrap; gap: .55rem; }
+.field-meta { justify-content: space-between; align-items: center; margin-block: .45rem .7rem; }
+.field-meta, .muted { color: var(--muted); font-size: .88rem; }
+.counter {
+  background: var(--count-color, var(--mint));
+  color: #332544;
+  border-radius: var(--pill);
+  padding: .15rem .55rem;
+  font-weight: 800;
+}
+.counter.near { --count-color: var(--peach); }
+.counter.limit { --count-color: var(--critical); }
+/* Give the entire anonymous setting a single touch target. */
+.switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 44px;
+  width: fit-content;
+  margin-bottom: .62rem;
+}
+/* The switch thumb reinforces the native checked state. */
+.switch-track {
+  display: flex;
+  align-items: center;
+  width: 3.5rem;
+  padding: .18rem .27rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--pill);
+  background: var(--lavender);
+}
+.switch-track::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  background: #FFFFFF;
+  border: 1px solid #517365;
+  border-radius: 50%;
+}
+.switch input:checked + span { justify-content: flex-end; background: var(--mint); }
+#contact-field { display: block; margin: 0 0 .7rem; }
+.track-form input, .filters select, .filters input { border-radius: var(--pill); }
+/* Each filter color stays attached to its label across screen sizes. */
+.filters label:nth-child(1) select { background: var(--lavender); }
+.filters label:nth-child(2) select { background: var(--sky); }
+.filters label:nth-child(3) select { background: var(--butter); }
+.filters select { color: #332544; }
+
+/* Severity colors are paired with a glyph and an explicit text label. */
+.chip, .state {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  width: fit-content;
+  border: 2px solid var(--ink);
+  border-radius: var(--pill);
+  padding: .19rem .51rem;
+  color: #332544;
+  font-size: .73rem;
+  font-weight: 850;
+}
+/* The same severity variable supplies both the badge and board stripe. */
+.chip { background: var(--urgency); }
+.critical { --urgency: var(--critical); }
+.high { --urgency: var(--high); }
+.medium { --urgency: var(--medium); }
+.low { --urgency: var(--low); }
+.state { background: var(--sky); }
+/* Give department names enough space to wrap on small cards. */
+.department { display: inline-flex; align-items: center; gap: .35rem; font-weight: 800; }
+.department img { flex: none; }
+/* Keep long report titles contained when cards share a row. */
+.card {
+  min-width: 0;
+  padding: .88rem;
+  overflow-wrap: anywhere;
+  border-inline-start: .58rem solid var(--urgency, var(--stroke));
+}
+.card > * + *, .ticket-body > * + * { margin-top: .52rem; }
+.card .description { white-space: pre-wrap; }
+/* Place actions on their own line so status changes remain easy to target. */
+.card .pill { display: flex; }
+.chip img { flex: none; }
+
+/* Use a two-column summary to keep labels aligned with counts. */
+.overview-counts { display: grid; grid-template-columns: 1fr auto; gap: .4rem; }
+.overview-counts dd { margin: 0; font-weight: 800; }
+.pagination { margin-top: 1rem; }
+
+/* The dashed band and separate receipt caption suggest a tear-off ticket. */
+.ticket { position: relative; margin-top: 1rem; overflow: hidden; }
+.ticket-band {
+  border-bottom: 3px dashed var(--ink);
+  padding: .56rem .85rem;
+  background: var(--butter);
+  color: #332544;
+  font-weight: 850;
+}
+.ticket-body { padding: .95rem; }
+.ticket h3 { font-size: clamp(1.65rem, 5vw, 2.8rem); }
+.ticket-body .actions { align-items: center; }
+/* Keep the reaction close to its matching mascot. */
+.ticket-message { display: flex; align-items: center; gap: .4rem; }
+.avatar { padding-right: .35rem; letter-spacing: -.22em; }
+/* States keep live feedback near the controls that caused it. */
+.empty, .loading {
+  display: grid;
+  justify-items: center;
+  gap: .35rem;
+  padding: 1rem;
+  text-align: center;
+}
+.empty { grid-column: 1 / -1; margin-top: .8rem; }
+.loading { grid-column: 1 / -1; color: var(--text); }
+/* Suggest a loading placeholder even if motion is turned off. */
+.blob {
+  width: min(10rem, 65%);
+  height: .62rem;
+  border-radius: var(--pill);
+  background: linear-gradient(90deg, var(--lavender), var(--pink), var(--sky));
+}
+.dream { color: var(--muted); font-weight: 850; }
+/* Lift feedback above mobile navigation and device safe areas. */
+.toast {
+  position: fixed;
+  z-index: 5;
+  right: .85rem;
+  bottom: calc(4.6rem + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  max-width: min(25rem, 100% - 1.7rem);
+  padding: .48rem .75rem;
+}
+/* The angled tail visually connects the bubble to Fixie. */
+.toast::after {
+  content: "";
+  position: absolute;
+  bottom: -.43rem;
+  left: 1.4rem;
+  width: .65rem;
+  height: .65rem;
+  rotate: 45deg;
+  border-right: var(--border);
+  border-bottom: var(--border);
+  background: var(--surface);
+}
+.error {
+  color: var(--error);
+  border-inline-start: 3px solid currentColor;
+  margin-top: .8rem;
+  padding: .5rem;
+}
+/* Decorative stickers never cover a pointer target. */
+.petal, .sparkle { position: absolute; z-index: 1; color: var(--muted); pointer-events: none; }
+.petal { top: -.11em; left: 8%; font-size: 2.3rem; }
+.sparkle { right: 3%; top: 6%; font-size: 2.28rem; }
+.sparkle.second { top: auto; bottom: 3%; left: 4%; right: auto; font-size: 1.8rem; }
+@media (min-width: 44rem) { /* Lift feedback above mobile navigation and device safe areas. */
+.toast { bottom: 1.15rem; } }

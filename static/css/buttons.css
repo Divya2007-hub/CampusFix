@@ -1,0 +1,24 @@
+/* Offset the accent surface with a darker rim so buttons feel pressable. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .54rem .95rem;
+  border: 2px solid var(--button-rim, #438D49);
+  border-bottom-width: 5px;
+  border-radius: 15px;
+  color: #29213E;
+  font-weight: 850;
+  text-decoration: none;
+}
+/* Assign distinct outlines to the three action colors. */
+.primary { background: var(--lime); }
+.secondary { background: var(--aqua); --button-rim: #267E89; }
+.danger { background: var(--pink); --button-rim: #AE4F83; }
+.theme { background: var(--butter); --button-rim: #9E752B; font-size: .8rem; }
+.pill:active { transform: translateY(3px) scale(.98); border-bottom-width: 2px; }
+/* Preserve the button's resting footprint during the press animation. */
+.pill:active { padding-bottom: calc(.54rem + 3px); }
+@media (prefers-reduced-motion: reduce) { .pill:active { transform: none; } }

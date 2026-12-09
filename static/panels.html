@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CampusFix · Campus portal</title>
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <!-- Keep the same design tokens and components as the public homepage. -->
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/buttons.css">
+  <link rel="stylesheet" href="/static/css/cards.css">
+  <link rel="stylesheet" href="/static/css/animations.css">
+  <link rel="stylesheet" href="/static/css/panels.css">
+  <script type="module" src="/static/js/panels.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to content</a>
+  <header class="portal-header">
+    <a class="portal-brand" href="/">
+      <img src="/static/img/favicon.svg" alt="" width="36" height="36">
+      CampusFix
+    </a>
+    <span id="portal-role" class="portal-role"></span>
+    <button id="theme" class="theme pill" type="button" aria-pressed="false">Night Mode</button>
+  </header>
+  <!-- The shell is public, then the session determines which navigation is built. -->
+  <div class="portal-layout" id="portal-layout">
+    <nav id="portal-nav" class="portal-nav" aria-label="Portal navigation" hidden></nav>
+    <main id="workspace" class="portal-workspace" tabindex="-1">
+      <p id="portal-loading" role="status">Checking your CampusFix session…</p>
+    </main>
+  </div>
+  <div id="toast" class="toast" hidden>
+    <span id="toast-message" role="status" aria-live="polite"></span>
+  </div>
+  <footer class="portal-footer">CampusFix · Campus complaint reporting and resolution</footer>
+</body>
+</html>

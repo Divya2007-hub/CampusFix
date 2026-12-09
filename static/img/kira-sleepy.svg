@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 134">
+  <title>Kira sleepy</title>
+  <!-- The wrench glow changes with Kira's mood and lights the small cape. -->
+  <ellipse cx="76" cy="124" rx="45" ry="6" fill="#3B2F5B" opacity=".13"/>
+  <g stroke="#3B2F5B" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M58 74q-8 22-24 36l32 7 24-5 24 3q-15-16-17-40z" fill="#8B6CFF"/>
+    <path d="M42 37Q16 17 16 53q-3 16 6 34 17 6 22-20zm66 0q28-16 27 16 4 16-6 34
+      -16 6-22-20z" fill="#FF9BCC"/>
+    <path d="M64 108v11h10v-11m9 0v11h10v-11" fill="#AFA0FF"/>
+    <path d="M56 90q18-14 37 0l6 18H50z" fill="#C6BAFF"/>
+    <!-- Lowered lashes pair with the softer sleeping pose. -->
+    <ellipse cx="74" cy="56" rx="39" ry="32" fill="#FFF1E9"/>
+    <path d="M36 55Q29 20 62 15q29-10 47 16l7 25-24-17-14 13-13-13-11 14z"
+      fill="#C3A8FF"/>
+    <path d="M46 26q29-12 56 0" stroke="#3B2F5B" stroke-width="7"/>
+    <rect x="48" y="18" width="23" height="15" rx="6" fill="#8B6CFF"/>
+    <rect x="77" y="18" width="23" height="15" rx="6" fill="#D5FAFF"/>
+    <path d="M52 57q5 6 11 0m21 0q5 6 11 0" fill="none" stroke-width="4.3"/>
+    <path d="M55 54h2m31 0h2" stroke="#FFF" stroke-width="2"/>
+    <path d="M46 65h7m43 0h7" stroke="#FF7EB6" stroke-width="4"/>
+    <path d="M71 68a4 4 0 1 0 8 0a4 4 0 1 0-8 0" fill="none"/>
+    <!-- The tool silhouette pairs the mage theme with the repair workflow. -->
+    <path d="M96 97q14-2 20-15m-4 27 15-56" fill="none"/>
+    <path d="M122 56q-9-10 1-19l2 8 8 1 5-6q3 13-9 17z" fill="#8B6CFF"/>
+  </g>
+  <path d="M23 24h10m-5-5v10m123 39h8m-4-4v8" stroke="#8B6CFF" stroke-width="3"/>
+</svg>

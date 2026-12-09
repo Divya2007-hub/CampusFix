@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 92">
+  <title>Bolt searching for reports</title>
+  <!-- Place the magnifier off-center so its silhouette reads at small sizes. -->
+  <path d="M73 22h13m-7-6v12" stroke="#4FD8E8" stroke-width="3" fill="none"/>
+  <path d="M18 37V15l17 13h9l19-13v22" fill="#4FD8E8" stroke="#3B2F5B" stroke-width="3"/>
+  <rect x="13" y="27" width="57" height="44" rx="20" fill="#C2AEFF"
+    stroke="#3B2F5B" stroke-width="3"/>
+  <rect x="21" y="37" width="40" height="22" rx="10" fill="#3B2F5B"/>
+  <!-- The lens partially overlaps Bolt's screen to suggest a search. -->
+  <path d="M40 55q-13-8-6-13 5-4 6 2 6-8 10-1 1 5-10 12z" fill="#FF7EB6"/>
+  <circle cx="76" cy="57" r="14" fill="#D5FAFF" stroke="#3B2F5B" stroke-width="3"/>
+  <path d="m85 68 13 13M68 57q0-5 5-6" stroke="#3B2F5B" stroke-width="4"
+    fill="none" stroke-linecap="round"/>
+  <path d="M27 74v5m24-5v5" stroke="#3B2F5B" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,20 @@
+name: CampusFix CI
+on: [push, pull_request]
+
+# The workflow only needs source checkout access.
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    # Use the same Python minor version as the runtime image.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+      # Verify the image can be assembled after the tests pass.
+      - run: docker build -t campusfix .

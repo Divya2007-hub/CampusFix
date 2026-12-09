@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>WiFi</title>
+  <!-- A pastel tile unifies the department symbols at small sizes. -->
+  <rect width="32" height="32" rx="10" fill="#8CCBFF"/>
+  <g stroke="#4A3F5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 12q10-9 20 0m-16 4q6-6 12 0m-8 4q2-2 4 0" fill="none"/>
+    <circle cx="16" cy="24" r="1"/>
+  </g>
+</svg>

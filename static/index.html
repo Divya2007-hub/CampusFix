@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF3FA">
+  <!-- All artwork and styles ship with the app. -->
+  <title>CampusFix · Campus reporting</title>
+  <!-- The same face identifies the preview in a browser tab. -->
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/layout.css">
+  <link rel="stylesheet" href="/static/css/buttons.css">
+  <link rel="stylesheet" href="/static/css/cards.css">
+  <link rel="stylesheet" href="/static/css/nav.css">
+  <link rel="stylesheet" href="/static/css/path.css">
+  <link rel="stylesheet" href="/static/css/charts.css">
+  <link rel="stylesheet" href="/static/css/animations.css">
+  <script type="module" src="/static/js/main.js"></script>
+</head>
+<body>
+  <!-- The skip link keeps all four views usable with a keyboard. -->
+  <a class="skip" href="#main">Skip to main content</a>
+  <!-- Place the theme switch before the views in the keyboard order. -->
+  <header class="top">
+    <a class="brand" href="#home">
+      <img src="/static/img/favicon.svg" alt="" width="34" height="34"> CampusFix
+    </a>
+    <a class="pill secondary" href="/login">Open panels</a>
+    <button id="theme" class="theme pill" type="button" aria-pressed="false">
+      Night Mode
+    </button>
+  </header>
+  <!-- Hash links preserve deep links and browser back navigation. -->
+  <nav class="tabs" aria-label="CampusFix sections">
+    <a href="#home" aria-current="page"><span aria-hidden="true">🏠</span> Overview</a>
+    <a href="#report"><span aria-hidden="true">📝</span> Report</a>
+    <a href="#track"><span aria-hidden="true">🔍</span> Track</a>
+    <a href="#board"><span aria-hidden="true">📋</span> Board</a>
+    <a href="#dashboard"><span aria-hidden="true">📊</span> Stats</a>
+  </nav>
+  <main id="main" class="wrap" tabindex="-1">
+    <!-- Group the campus illustration and report counts on the overview. -->
+    <section id="home" aria-labelledby="overview-heading">
+      <div class="campus-hero">
+        <div class="hero-copy">
+          <h1 id="overview-heading">Campus issues, <strong>tracked.</strong></h1>
+          <p>Report a problem, get a tracking ID, and follow it through to resolution.</p>
+          <a class="pill primary hero-action" href="/panel#report">Report an issue</a>
+          <a class="hero-link" href="#track">Track a report <span aria-hidden="true">↗</span></a>
+        </div>
+        <!-- The illustration places the reporting form in a recognizable campus setting. -->
+        <div class="hero-art">
+          <img src="/static/img/icons/hero-campus.png" alt="Academic building and campus courtyard"
+            width="2496" height="1664">
+        </div>
+      </div>
+      <div class="home-grid">
+        <article class="panel" aria-labelledby="daily-heading">
+          <h2 id="daily-heading">Report activity</h2>
+          <div id="report-activity" aria-live="polite"></div>
+        </article>
+        <article class="panel" aria-labelledby="progress-heading">
+          <h2 id="progress-heading">Campus progress</h2>
+          <div id="campus-progress" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+    <!-- The form uses native controls with visible sticker treatments. -->
+    <section class="panel" id="report" aria-labelledby="report-heading" hidden>
+      <div class="section-heading">
+        <div>
+          <h2 id="report-heading">Report an issue</h2>
+          <p>Describe the issue and where it happened.</p>
+        </div>
+        <img id="report-mascot" src="/static/img/kira-idle.svg" alt="Kira smiling"
+          width="112" height="88">
+      </div>
+      <form id="report-form">
+        <label for="title">Issue title</label>
+        <input id="title" name="title" required minlength="3" maxlength="100"
+          placeholder="e.g. WiFi keeps dropping in the lab">
+        <!-- The native radio group supports keyboard navigation and required validation. -->
+        <fieldset class="buildings">
+          <legend>Choose a building</legend>
+          <label><input type="radio" name="building" value="Academic Block" required>
+            <span>Academic Block</span></label>
+          <label><input type="radio" name="building" value="Hostel A">
+            <span>Hostel A</span></label>
+          <label><input type="radio" name="building" value="Hostel B">
+            <span>Hostel B</span></label>
+          <label><input type="radio" name="building" value="Dining Hall">
+            <span>Dining Hall</span></label>
+          <label><input type="radio" name="building" value="Library"><span>Library</span></label>
+          <label><input type="radio" name="building" value="Sports Complex">
+            <span>Sports Complex</span></label>
+          <label><input type="radio" name="building" value="Other"><span>Other</span></label>
+        </fieldset>
+        <label for="description">Description</label>
+        <textarea id="description" name="description" aria-describedby="report-note counter"
+          required minlength="10" maxlength="1000" rows="4"
+          placeholder="Tell us what happened and where exactly."></textarea>
+        <!-- The count and privacy prompt remain visible while writing. -->
+        <div class="field-meta">
+          <span id="report-note">Keep personal details out of public reports.</span>
+          <span class="counter" id="counter">0 / 1000</span>
+        </div>
+        <label class="switch">
+          <input name="anonymous" type="checkbox" role="switch" checked>
+          <span class="switch-track" aria-hidden="true"></span> Report anonymously
+        </label>
+        <!-- Show this field only when the reporter turns anonymity off. -->
+        <label id="contact-field" hidden>Reporter contact
+          <input name="contact" minlength="3" maxlength="120" autocomplete="off" disabled>
+        </label>
+        <button class="pill primary" type="submit">Submit report
+        </button>
+      </form>
+      <div id="receipt" aria-live="polite"></div>
+    </section>
+    <!-- Tracking is available directly through its own section link. -->
+    <section class="panel" id="track" aria-labelledby="track-heading" hidden>
+      <h2 id="track-heading">Track a report</h2>
+      <form id="track-form" class="track-form">
+        <label>Tracking ID
+          <input name="tracking_id" placeholder="CF-7K4P9X" required maxlength="9"
+            autocapitalize="characters" spellcheck="false">
+        </label>
+        <button class="pill primary" type="submit">Find report</button>
+      </form>
+      <div id="tracking-result" aria-live="polite"></div>
+    </section>
+    <!-- Filters use native dropdowns inside large, touch-friendly pastel pills. -->
+    <section class="panel" id="board" aria-labelledby="board-heading" hidden>
+      <h2 id="board-heading">Issue board</h2>
+      <form id="filters" class="filters">
+        <label>Status<select name="status"><option value="">All statuses</option>
+          <option>Open</option><option>In Progress</option><option>Resolved</option></select>
+        </label>
+        <label>Department<select name="department"><option value="">All departments</option>
+          <option>Electrical</option><option>Hostel</option><option>IT</option>
+          <option>Mess</option><option>Admin</option><option>Anti-Ragging Cell</option></select>
+        </label>
+        <label>Priority<select name="priority"><option value="">All priorities</option>
+          <option value="CRITICAL">Critical</option><option value="HIGH">High</option>
+          <option value="MEDIUM">Medium</option><option value="LOW">Low</option></select>
+        </label>
+        <label>Building
+          <input type="search" name="building" maxlength="60" placeholder="All buildings">
+        </label>
+        <button class="pill secondary" type="submit">Apply filters</button>
+      </form>
+      <!-- The status line summarizes results independently of the card layout. -->
+      <p id="board-status" role="status"></p>
+      <div class="cards" id="complaints"></div>
+      <!-- Hide page controls until the server confirms adjacent results. -->
+      <div class="pagination">
+        <button id="previous" class="pill secondary" hidden>Previous</button>
+        <button id="next" class="pill secondary" hidden>Next</button>
+      </div>
+    </section>
+    <!-- Chart text and totals are available to assistive technology. -->
+    <section class="panel" id="dashboard" aria-labelledby="dashboard-heading" hidden>
+      <h2 id="dashboard-heading">Campus statistics</h2>
+      <div id="metrics" aria-live="polite"></div>
+    </section>
+  </main>
+  <!-- Keep the hackathon credit below the active view. -->
+  <footer class="wrap">Built by Team CampusFix for @COPG Global x @Zero Day Arena</footer>
+  <div class="toast" id="toast" hidden>
+    <!-- Keep the live region separate from Bolt’s illustration. -->
+    <img src="/static/img/bolt-idle.svg" alt="Bolt" width="48" height="38">
+    <span id="toast-message" role="status" aria-live="polite"></span>
+  </div>
+</body>
+</html>

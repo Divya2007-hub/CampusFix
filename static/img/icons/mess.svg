@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Dining bowl</title>
+  <!-- A pastel tile unifies the department symbols at small sizes. -->
+  <rect width="32" height="32" rx="10" fill="#FFB787"/>
+  <g stroke="#4A3F5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 16h20q-2 10-10 10T6 16zm6-5 1-5m6 5 1-5" fill="#FFF8F3"/>
+  </g>
+</svg>

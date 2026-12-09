@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 134">
+  <title>Kira smiling</title>
+  <!-- The wrench glow changes with Kira's mood and lights the small cape. -->
+  <ellipse cx="76" cy="124" rx="45" ry="6" fill="#3B2F5B" opacity=".13"/>
+  <g stroke="#3B2F5B" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M58 74q-8 22-24 36l32 7 24-5 24 3q-15-16-17-40z" fill="#4FD8E8"/>
+    <path d="M42 37Q14 17 14 53q-3 16 6 34 17 6 22-20zm66 0q28-16 27 16 4 16-6 34
+      -16 6-22-20z" fill="#FF9BCC"/>
+    <path d="M61 108v11h10v-11m9 0v11h10v-11" fill="#AFA0FF"/>
+    <path d="M56 90q18-14 37 0l6 18H50z" fill="#C6BAFF"/>
+    <!-- The steady gaze introduces Kira on the welcome screen. -->
+    <ellipse cx="74" cy="56" rx="39" ry="32" fill="#FFF1E9"/>
+    <path d="M36 55Q29 20 62 15q29-10 47 16l7 25-24-17-14 13-13-13-11 14z"
+      fill="#C3A8FF"/>
+    <path d="M46 26q29-14 56 0" stroke="#3B2F5B" stroke-width="7"/>
+    <rect x="48" y="18" width="23" height="15" rx="6" fill="#4FD8E8"/>
+    <rect x="77" y="18" width="23" height="15" rx="6" fill="#D5FAFF"/>
+    <path d="M52 59q0-8 6-8t6 8m20 0q0-8 6-8t6 8" fill="none" stroke-width="4.3"/>
+    <path d="M55 54h2m31 0h2" stroke="#FFF" stroke-width="2"/>
+    <path d="M46 65h7m43 0h7" stroke="#FF7EB6" stroke-width="4"/>
+    <path d="M70 67q4 6 9 0" fill="none"/>
+    <!-- The tool silhouette pairs the mage theme with the repair workflow. -->
+    <path d="M96 97q14-2 20-15m-4 27 15-56" fill="none"/>
+    <path d="M122 56q-9-10 1-19l2 8 8 1 5-6q3 13-9 17z" fill="#4FD8E8"/>
+  </g>
+  <path d="M6 24h10m-5-5v10m123 39h8m-4-4v8" stroke="#4FD8E8" stroke-width="3"/>
+</svg>

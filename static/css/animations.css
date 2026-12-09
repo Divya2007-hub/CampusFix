@@ -1,0 +1,16 @@
+/* Keep short transitions for updates and respect reduced-motion preferences. */
+@media (prefers-reduced-motion: no-preference) {
+  /* The raised buttons and cards move only when the visitor enables motion. */
+  .pill, .board-card { transition: transform .28s var(--spring); }
+  .pill:hover:not(:active) { transform: translateY(-3px); }
+  .board-card:hover { transform: translateY(-4px); }
+  .board-card { animation: entry .35s var(--spring) backwards; }
+  .board-card { animation-delay: calc(var(--order, 0) * 22ms); }
+  .blob { animation: dim 1s ease-in-out alternate infinite; }
+  /* Grow chart geometry only when the visitor permits animation. */
+  .chart-fill { animation: stretch .35s ease-out both; transform-origin: left; }
+  .ring-progress { animation: entry .35s ease-out both; transform-origin: center; }
+  @keyframes entry { from { opacity: 0; transform: translateY(5px); } }
+  @keyframes dim { to { opacity: .55; } }
+  @keyframes stretch { from { transform: scaleX(0); } }
+}

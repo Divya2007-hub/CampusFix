@@ -1,0 +1,40 @@
+/* Align each public status along a vertical timeline. */
+.report-timeline { list-style: none; max-width: 26rem; margin: 1rem auto; padding: 0; }
+.report-timeline li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  min-height: 70px;
+  padding-bottom: .45rem;
+}
+/* Connect steps with dashed lines away from the labels. */
+.report-timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 55px;
+  left: 24px;
+  height: 22px;
+  border-left: 3px solid var(--depth);
+}
+/* Fixed node dimensions keep the route stable as states change. */
+.path-node {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 55px;
+  height: 55px;
+  flex: none;
+  border: 3px solid #7D7488;
+  border-radius: 50%;
+  background: #DED8E4;
+  color: var(--ink);
+  font-size: 1.2rem;
+  box-shadow: 0 3px 0 #7D7488;
+}
+/* The icon, fill and status text convey progression together. */
+.path-node.done { background: var(--sun); border-color: #9E752B; }
+.report-timeline [aria-current] /* Fixed node dimensions keep the route stable as states change. */
+.path-node { background: var(--lime); border-color: #438D49; }
+/* Times and lock status share a supporting text treatment. */
+.path-caption small { display: block; color: var(--muted); }

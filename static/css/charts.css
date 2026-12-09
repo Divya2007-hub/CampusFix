@@ -1,0 +1,40 @@
+/* Visible values make each chart readable without distinguishing its colors. */
+.kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 1rem 0; }
+.kpi { border-inline-start-color: var(--tile, var(--lavender)); }
+.kpi:nth-child(2) { --tile: var(--pink); }
+.kpi:nth-child(3) { --tile: var(--mint); }
+.kpi:nth-child(4) { --tile: var(--peach); }
+.kpi strong { display: block; font-size: clamp(1.5rem, 4vw, 2.45rem); line-height: 1; }
+.kpi-icon { display: block; font-size: 1.24rem; }
+.chart { border-inline-start-width: 3px; }
+/* Both chart layouts share compact labels that wrap on phones. */
+.bar-list, .legend { list-style: none; padding: 0; margin-bottom: .15rem; }
+.bar-list li, .legend li + li { margin-top: .48rem; }
+.bar-label, .legend li { display: flex; gap: .54rem; justify-content: space-between; }
+.bar-list svg { display: block; width: 100%; height: .72rem; margin-top: .2rem; }
+.chart-track { fill: var(--spot); }
+/* Match the ring track to the unfilled bar state. */
+.ring-track { stroke: var(--spot); }
+/* Native progress retains an accessible value and range under the game styling. */
+progress {
+  display: block;
+  width: 100%;
+  height: .78rem;
+  border: 0;
+  border-radius: var(--pill);
+  background: var(--spot);
+  color: var(--lime);
+}
+progress::-webkit-progress-bar { background: var(--spot); border-radius: var(--pill); }
+progress::-webkit-progress-value { background: var(--lime); border-radius: var(--pill); }
+progress::-moz-progress-bar { background: var(--lime); border-radius: var(--pill); }
+@media (prefers-reduced-motion: no-preference) {
+  progress::-webkit-progress-value { animation: stretch .55s var(--spring) both; }
+  progress::-webkit-progress-value { transform-origin: left; }
+}
+.ring { display: block; width: 8.3rem; margin-inline: auto; }
+.ring text { fill: var(--text); font-weight: 850; font-size: 18px; }
+.chart > p { text-align: center; }
+/* Keep medal rank, department and completion count on the same row. */
+.legend { max-width: 13rem; margin-inline: auto; }
+@media (min-width: 44rem) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

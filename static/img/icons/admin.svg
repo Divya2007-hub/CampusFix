@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Campus administration</title>
+  <!-- A pastel tile unifies the department symbols at small sizes. -->
+  <rect width="32" height="32" rx="10" fill="#8EE3C8"/>
+  <g stroke="#4A3F5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 26h20M9 25V12l7-6 7 6v13m-9 0v-6h4v6" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Hostel bed</title>
+  <!-- A pastel tile unifies the department symbols at small sizes. -->
+  <rect width="32" height="32" rx="10" fill="#B79CFF"/>
+  <g stroke="#4A3F5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 25V8m0 11h21v6m-21-6v-6h7a4 4 0 0 1 4 4v2m0-5h8v5" fill="none"/>
+  </g>
+</svg>

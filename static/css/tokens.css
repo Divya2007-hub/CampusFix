@@ -1,0 +1,54 @@
+/* Bright action colors stay consistent across both background themes. */
+:root {
+  color-scheme: light;
+  --pink: #FF7EB6;
+  --grape: #8B6CFF;
+  --aqua: #4FD8E8;
+  --lime: #7BE05A;
+  --sun: #FFD23F;
+  --flame: #FF8A3D;
+  --ink: #3B2F5B;
+  --bg: #FFF3FA;
+  --surface: #FFFFFF;
+  --field: #FFFAFD;
+  /* Keep semantic colors separate from the permanent accent palette. */
+  --text: var(--ink);
+  --muted: #554768;
+  --stroke: #DDD0ED;
+  --depth: #C8B6DD;
+  --focus: #5A36B6;
+  --spot: #EEE7FC;
+  --error: #9B254B;
+  /* Keep severity color mapping aligned with the report filters and charts. */
+  --critical: var(--pink);
+  --high: var(--flame);
+  --medium: var(--sun);
+  --low: var(--lime);
+  --lavender: #D8CBFF;
+  --mint: #ABF095;
+  --peach: #FFC69B;
+  --sky: #B6F2F7;
+  --butter: #FFE887;
+  --border: 3px solid var(--stroke);
+  --shadow: 0 5px 0 var(--depth);
+  /* Shared radii connect the cards, controls and navigation surfaces. */
+  --radius: 24px;
+  --pill: 999px;
+  --gap: 1rem;
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+/* Night Mode uses deep indigo and a brighter foreground. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1E1B3A;
+  --surface: #30274C;
+  --field: #241D3D;
+  --text: #FFF5FF;
+  /* Maintain contrast for text on the indigo cards. */
+  --muted: #E5D7F5;
+  --stroke: #746192;
+  --depth: #51426D;
+  --focus: #FFE887;
+  --spot: #473761;
+  --error: #FFC7DA;
+}

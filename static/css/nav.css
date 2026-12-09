@@ -1,0 +1,80 @@
+/* Keep the logo and theme control available across the reporting views. */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: .4rem;
+  padding: .48rem max(1rem, env(safe-area-inset-left));
+  border-bottom: var(--border);
+  background: var(--surface);
+}
+/* Reserve the first column for Bolt and the home link. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .28rem;
+  text-decoration: none;
+  font-size: clamp(1.06rem, 2vw, 1.35rem);
+  font-weight: 900;
+}
+.brand img { flex: none; }
+/* Use the same five destinations in the fixed mobile tray. */
+.tabs {
+  position: fixed;
+  z-index: 4;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .1rem;
+  padding: .35rem .3rem max(.35rem, env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-top: var(--border);
+}
+/* Keep a full-height tap target even with compact text. */
+.tabs a {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .13rem;
+  min-height: 48px;
+  text-align: center;
+  padding: .24rem .12rem;
+  border: 2px solid transparent;
+  border-radius: 17px;
+  font-size: .7rem;
+  font-weight: 850;
+  text-decoration: none;
+}
+.tabs a span { font-size: 1.3rem; line-height: 1; }
+/* A raised chip identifies the current destination. */
+.tabs a[aria-current] {
+  color: var(--ink);
+  background: var(--aqua);
+  border-color: #267E89;
+  box-shadow: 0 3px 0 #267E89;
+  transform: translateY(-2px);
+}
+/* Desktop moves the same links into the rail without changing keyboard order. */
+@media (min-width: 46rem) {
+  /* Desktop puts compact metrics beside the toggle. */
+  .top { display: flex; gap: .9rem; padding-inline: 1.2rem; }
+  .theme { margin-inline-start: auto; }
+  /* Use the same five destinations in the fixed mobile tray. */
+.tabs {
+    top: 4.65rem;
+    right: auto;
+    bottom: auto;
+    width: 11rem;
+    grid-template-columns: 1fr;
+    gap: .45rem;
+    padding: .8rem;
+    border: 0;
+    background: transparent;
+  }
+  /* Align links with the wordmark in the desktop rail. */
+  .tabs a { justify-content: start; grid-template-columns: 1.55rem 1fr; gap: .55rem; }
+  .tabs a { font-size: .94rem; padding-inline: .75rem; }
+}
