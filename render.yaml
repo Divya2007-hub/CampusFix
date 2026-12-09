@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: campusfix
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: CAMPUSFIX_DB
+        value: /srv/campusfix/data/campusfix.db
