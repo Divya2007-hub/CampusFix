@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS departments (
 CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE,
     identifier TEXT NOT NULL UNIQUE COLLATE NOCASE, department_id INTEGER REFERENCES departments,
+    campus_department TEXT,
     role TEXT NOT NULL CHECK(role IN ('student','staff','admin')),
     active INTEGER NOT NULL DEFAULT 1, salt BLOB NOT NULL, digest BLOB NOT NULL
 );
@@ -21,6 +22,9 @@ CREATE TABLE IF NOT EXISTS panel_sessions (
     digest BLOB PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users, expires INTEGER NOT NULL
 );
 CREATE TABLE IF NOT EXISTS login_attempts (
+    peer TEXT PRIMARY KEY, window INTEGER NOT NULL, attempts INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS registration_attempts (
     peer TEXT PRIMARY KEY, window INTEGER NOT NULL, attempts INTEGER NOT NULL
 );
 CREATE TABLE IF NOT EXISTS cases (
@@ -76,8 +80,12 @@ def migrate(path):
     with db.connection(path) as conn:
         conn.executescript(SCHEMA)
     with db.connection(path, write=True) as conn:
-        if not any(row["name"] == "manual_priority" for row in conn.execute("PRAGMA table_info(cases)")):
+        if not any(row["name"] == "manual_priority"
+                   for row in conn.execute("PRAGMA table_info(cases)")):
             conn.execute("ALTER TABLE cases ADD COLUMN manual_priority TEXT")
+        if not any(row["name"] == "campus_department"
+                   for row in conn.execute("PRAGMA table_info(users)")):
+            conn.execute("ALTER TABLE users ADD COLUMN campus_department TEXT")
         conn.executemany("INSERT OR IGNORE INTO departments(name) VALUES (?)",
                          ((name,) for name in DEPARTMENTS))
         conn.execute("INSERT OR IGNORE INTO panel_settings VALUES (?, ?)", ("deadline_days", "7"))

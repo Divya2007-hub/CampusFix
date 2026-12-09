@@ -42,7 +42,10 @@ def demo():
         for role in ("student", "staff", "admin"):
             body = panel_auth.AdminSetup(name=f"Demo {role}", identifier=f"demo-{role}",
                                          email=f"{role}@demo.test", passphrase=value)
-            actors[role] = panel_auth.create_user(conn, body, role, department)
+            campus = {"student": "Computer Science and Engineering (CSE)",
+                      "staff": "IT Support"}.get(role)
+            actors[role] = panel_auth.create_user(conn, body, role, department,
+                                                  campus_department=campus)
         sample_cases(conn, actors, department)
 
 

@@ -86,8 +86,15 @@ details.
 
 Open `/login` to register or sign in. Student and staff accounts share the reporting panel at
 `/panel`. The protected `/admin` view contains queues, case reviews, department and user
-management, activity history, settings, and analytics. Account signup is self-service.
-Campus IDs and roles are self-reported and can be reviewed by an administrator.
+management, activity history, settings, and analytics. Student and staff signup is self-service.
+Administrator signup requires the secret `CAMPUSFIX_ADMIN_CODE` environment variable. The
+configured code can create only the first administrator in a database and is consumed with that
+account creation. Registration is disabled when the code is unset, and attempts are rate limited.
+Set the secret in the Render dashboard; `render.yaml` deliberately does not contain its value.
+Campus IDs and roles are self-reported and can be reviewed by an administrator. Registration
+offers academic departments to students and both academic and administrative departments to
+staff. Administrators do not select a department. These choices are stored on the account and
+kept separate from the maintenance departments used to route complaints.
 
 New reports receive a unique CampusFix tracking ID. The original reporter can confirm a fixed
 complaint or reopen it with an explanation and optional evidence. Administrators can close a
@@ -102,11 +109,14 @@ Startup applies additive migrations and adds the old reports to the new queues. 
 tracking IDs and public report data are preserved. Previously resolved complaints import as
 closed. Older guest reports have no account owner.
 
-For a local preview, enable one-time browser setup and visit `/login` to create an administrator.
-For a deployment, omit the setup flag, serve the site over HTTPS, and use a trusted console
-with the same database path to provision the initial administrator.
+For local use, configure `CAMPUSFIX_ADMIN_CODE` in the environment and register an administrator
+at `/login`. The optional local setup form uses the same code and is also one-time. For a
+deployment, configure the secret in Render, serve the site over HTTPS, and register the first
+administrator at `/login`. A trusted console with the same database path can also provision an
+initial administrator.
 
 ```powershell
+$env:CAMPUSFIX_ADMIN_CODE = Read-Host 'Set a private administrator access code'
 $env:CAMPUSFIX_LOCAL_SETUP = '1'
 uvicorn app.main:app --host 127.0.0.1 --port 8767
 ```

@@ -30,14 +30,19 @@ def sign_in(browser, fields):
     return result.json()
 
 
-def register(browser, role="student", identity="student-test"):
-    department = browser.get("/api/account/departments").json()[0]["id"]
+def register(browser, role="student", identity="student-test", department=None):
+    # Assignment in these tests still uses a complaint-routing department.
+    routing = browser.get("/api/account/departments").json()[0]["id"]
+    chosen = department or browser.get(
+        "/api/account/registration-departments", params={"role": role},
+    ).json()["departments"][0]
     credentials = {"email": identity + "@campus.test", "passphrase": token_urlsafe(24)}
-    payload = dict(credentials, name="Test Reporter", role=role, department_id=department,
+    payload = dict(credentials, name="Test Reporter", role=role, department=chosen,
                    identifier=identity)
     result = browser.post("/api/account/register", json=payload)
     assert result.status_code == 201, result.text
-    return credentials, department
+    assert result.json()["department"] == chosen
+    return credentials, routing
 
 
 def submit(browser, **options):
@@ -138,12 +143,162 @@ def test_registration_scope_and_private_evidence(portal):
     assert reply(browser, code, "information", note="Unauthorized.").status_code == 404
     assert browser.post("/api/account/register", json={
         "email": "other@campus.test", "passphrase": token_urlsafe(24), "identifier": "bad-admin",
-        "name": "Unauthorized", "role": "admin", "department_id": department,
+        "name": "Unauthorized", "role": "admin", "department": "Other",
     }).status_code == 422
     sign_in(browser, reporter)
     assert browser.get("/api/panel/admin/users").status_code == 403
     sign_in(browser, administrator)
     assert browser.get(photo_url).status_code == 200
+
+
+def test_admin_registration_uses_one_time_environment_code(client, monkeypatch):
+    access_code = token_urlsafe(32)
+    passphrase = token_urlsafe(24)
+    monkeypatch.setenv("CAMPUSFIX_ADMIN_CODE", access_code)
+    response = client.post("/api/account/register", json={
+        "email": "first-admin@campus.test", "passphrase": passphrase,
+        "identifier": "first-admin", "name": "First Administrator", "role": "admin",
+        "admin_access_code": access_code,
+    })
+    assert response.status_code == 201, response.text
+    assert response.json()["role"] == "admin"
+    assert client.get("/admin").status_code == 200
+    assert client.get("/panel", follow_redirects=False).headers["location"] == "/admin"
+    with db.connection(app.state.db) as conn:
+        user = conn.execute(
+            "SELECT salt, digest FROM users WHERE email = ?", ("first-admin@campus.test",)
+        ).fetchone()
+        assert user["digest"] == panel_auth.derive(passphrase, user["salt"])
+        assert conn.execute(
+            "SELECT value FROM panel_settings WHERE name = 'admin_registration_used'"
+        ).fetchone()[0] == "1"
+
+    reused = client.post("/api/account/register", json={
+        "email": "second-admin@campus.test", "passphrase": token_urlsafe(24),
+        "identifier": "second-admin", "name": "Second Administrator", "role": "admin",
+        "admin_access_code": access_code,
+    })
+    assert reused.status_code == 403
+
+
+def test_admin_registration_rejects_invalid_and_missing_codes(client, monkeypatch):
+    monkeypatch.setenv("CAMPUSFIX_ADMIN_CODE", token_urlsafe(32))
+    payload = {
+        "email": "wrong-admin@campus.test", "passphrase": token_urlsafe(24),
+        "identifier": "wrong-admin", "name": "Wrong Administrator", "role": "admin",
+        "admin_access_code": token_urlsafe(32),
+    }
+    assert client.post("/api/account/register", json=payload).status_code == 403
+    payload.pop("admin_access_code")
+    assert client.post("/api/account/register", json=payload).status_code == 403
+    with db.connection(app.state.db) as conn:
+        assert conn.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 0
+
+
+def test_admin_registration_is_disabled_without_configured_code(client, monkeypatch):
+    monkeypatch.delenv("CAMPUSFIX_ADMIN_CODE", raising=False)
+    response = client.post("/api/account/register", json={
+        "email": "disabled-admin@campus.test", "passphrase": token_urlsafe(24),
+        "identifier": "disabled-admin", "name": "Disabled Administrator", "role": "admin",
+        "admin_access_code": token_urlsafe(32),
+    })
+    assert response.status_code == 403
+    with db.connection(app.state.db) as conn:
+        assert conn.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 0
+
+
+def test_local_setup_cannot_bypass_admin_access_code(client, monkeypatch):
+    monkeypatch.setenv("CAMPUSFIX_LOCAL_SETUP", "1")
+    monkeypatch.setenv("CAMPUSFIX_ADMIN_CODE", token_urlsafe(32))
+    response = client.post("/api/account/setup", json={
+        "email": "setup-admin@campus.test", "passphrase": token_urlsafe(24),
+        "identifier": "setup-admin", "name": "Setup Administrator",
+    })
+    assert response.status_code == 403
+
+
+def test_admin_registration_is_rate_limited(client, monkeypatch):
+    monkeypatch.setenv("CAMPUSFIX_ADMIN_CODE", token_urlsafe(32))
+    payload = {
+        "email": "guess-admin@campus.test", "passphrase": token_urlsafe(24),
+        "identifier": "guess-admin", "name": "Guess Administrator", "role": "admin",
+        "admin_access_code": token_urlsafe(32),
+    }
+    for _ in range(10):
+        assert client.post("/api/account/register", json=payload).status_code == 403
+    assert client.post("/api/account/register", json=payload).status_code == 429
+
+
+def test_registered_student_cannot_escalate_to_admin(client, monkeypatch):
+    monkeypatch.delenv("CAMPUSFIX_ADMIN_CODE", raising=False)
+    department = client.get(
+        "/api/account/registration-departments", params={"role": "student"},
+    ).json()["departments"][0]
+    assert client.post("/api/account/register", json={
+        "email": "student@campus.test", "passphrase": token_urlsafe(24),
+        "identifier": "student-user", "name": "Campus Student", "role": "student",
+        "department": department,
+    }).status_code == 201
+    elevated = client.post("/api/account/register", json={
+        "email": "elevated@campus.test", "passphrase": token_urlsafe(24),
+        "identifier": "elevated-user", "name": "Campus Student", "role": "admin",
+    })
+    assert elevated.status_code == 403
+    assert client.get("/admin", follow_redirects=False).headers["location"] == "/panel"
+    assert client.get("/api/panel/admin/stats").status_code == 403
+
+
+def test_registration_departments_are_role_specific(portal):
+    browser, administrator = portal
+    student = browser.get("/api/account/registration-departments?role=student").json()["departments"]
+    staff = browser.get("/api/account/registration-departments?role=staff").json()["departments"]
+    assert browser.get("/api/account/registration-departments").json() == {
+        "student": student, "staff": staff,
+    }
+    assert len(student) == 14
+    assert student[0] == "Computer Science and Engineering (CSE)"
+    assert "Civil Maintenance" not in student
+    assert student[-1] == "Other"
+    assert "Civil Maintenance" in staff
+    assert "Computer Science and Engineering (CSE)" in staff
+    assert staff.index("Civil Maintenance") > student.index("Computer Science and Engineering (CSE)")
+    assert staff[-1] == "Other"
+
+    rejected = browser.post("/api/account/register", json={
+        "email": "misplaced@campus.test", "passphrase": token_urlsafe(24),
+        "identifier": "misplaced-student", "name": "Misplaced Student", "role": "student",
+        "department": "Civil Maintenance",
+    })
+    assert rejected.status_code == 422
+
+    accepted = browser.post("/api/account/register", json={
+        "email": "finance@campus.test", "passphrase": token_urlsafe(24),
+        "identifier": "finance-staff", "name": "Finance Staff", "role": "staff",
+        "department": "Accounts and Finance",
+    })
+    assert accepted.status_code == 201
+    assert accepted.json()["department"] == "Accounts and Finance"
+    with db.connection(app.state.db) as conn:
+        stored = conn.execute("SELECT campus_department FROM users WHERE identifier = ?",
+                              ("finance-staff",)).fetchone()[0]
+    assert stored == "Accounts and Finance"
+
+    sign_in(browser, administrator)
+    records = browser.get("/api/panel/admin/users",
+                          params={"department": "Accounts and Finance"}).json()["items"]
+    assert [row["identifier"] for row in records] == ["finance-staff"]
+
+
+def test_legacy_accounts_fall_back_to_routing_department(portal):
+    browser, _ = portal
+    register(browser, identity="legacy-account")
+    target = browser.get("/api/account/departments").json()[0]
+    with db.connection(app.state.db, write=True) as conn:
+        conn.execute(
+            "UPDATE users SET campus_department = NULL, department_id = ? WHERE identifier = ?",
+            (target["id"], "legacy-account"),
+        )
+    assert browser.get("/api/account/me").json()["department"] == target["name"]
 
 
 def test_invalid_photo_cross_origin_and_oversize(portal):

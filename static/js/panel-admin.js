@@ -77,7 +77,7 @@ export async function departmentsView(root) {
 }
 
 export async function usersView(root) {
-  const departments = await api("/account/departments");
+  const departments = (await api("/account/registration-departments")).staff || [];
   root.replaceChildren(title("User management", "Review registration and complaint history."));
   const target = el("div");
   let filters = {};
@@ -85,7 +85,7 @@ export async function usersView(root) {
     field("q", "Name, email or campus ID", { max: 120 }),
     field("role", "Role", { choices: [["", "All roles"], ["student", "Student"], ["staff", "Staff"]] }),
     field("department", "Department", {
-      choices: [["", "All departments"], ...departments.map((d) => [d.id, d.name])],
+      choices: [["", "All departments"], ...departments.map((name) => [name, name])],
     }),
   ], async (data) => {
     filters = values(data);

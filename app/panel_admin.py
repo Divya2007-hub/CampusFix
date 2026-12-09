@@ -64,16 +64,17 @@ def users(
     q: Annotated[str, Query(max_length=120)] = "",
     offset: Annotated[int, Query(ge=0, le=100000)] = 0,
     role: Literal["student", "staff"] | None = None,
-    department: Annotated[int | None, Query(gt=0)] = None,
+    department: Annotated[str | None, Query(max_length=120)] = None,
 ):
     with db.connection(request.app.state.db) as conn:
         account(conn, request, admin=True)
         rows = conn.execute(
-            """SELECT u.id,u.name,u.email,u.identifier,u.role,u.active,d.name AS department,
+            """SELECT u.id,u.name,u.email,u.identifier,u.role,u.active,
+               COALESCE(u.campus_department,d.name) AS department,
                (SELECT COUNT(*) FROM case_reporters r WHERE r.user_id=u.id) AS reports
                FROM users u LEFT JOIN departments d ON d.id=u.department_id
                WHERE u.role!='admin' AND (?1 IS NULL OR u.role=?1)
-               AND (?2 IS NULL OR u.department_id=?2)
+               AND (?2 IS NULL OR COALESCE(u.campus_department,d.name)=?2)
                AND (?3='' OR instr(lower(u.name),?3)>0 OR instr(u.email,?3)>0
                     OR instr(lower(u.identifier),?3)>0)
                ORDER BY u.name,u.id LIMIT 31 OFFSET ?4""",
