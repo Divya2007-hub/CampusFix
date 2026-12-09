@@ -139,8 +139,8 @@ isolated temporary databases.
 
 ## Links
 
-- Demo video: https://youtu.be/REPLACE_WITH_DEMO_ID
+- Demo video: https://drive.google.com/file/d/1un5Zcj5L4wjPlv_HzM7SWReDQ2hSyMz6/view?usp=sharing
 - Live project: https://campusfix-chzs.onrender.com
-- LinkedIn post: https://www.linkedin.com/posts/REPLACE_WITH_POST_ID
+- LinkedIn post: https://www.linkedin.com/feed/update/urn:li:activity:7536374583633960962/
 
 Built for the hackathon by Team CampusFix. Thanks to @COPG Global and @Zero Day Arena.
